@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💌</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&family=Pacifico&display=swap');
+body {
+    margin: 0; padding: 0;
+    background: linear-gradient(135deg, #ff9aee, #a8c6ff, #ffd7a8);
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+.btn {
+    background: linear-gradient(135deg,#ff9ab8,#ffc0cb,#ffb6c1);
+    border: none;
+    padding: 14px 28px;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 50px;
+    margin-top: 20px;
+    box-shadow: 0 0 15px rgba(255, 0, 140, 0.7);
+    transition: 0.3s;
+    font-weight: 600;
+}
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255, 0, 140, 1);
+}
+#display {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 0;
+}
+.balloon {
+    width: 50px; height: 70px; border-radius: 50%; position: absolute;
+    animation: balloonRise 6s ease-in-out infinite alternate;
+    z-index: 0;
+}
+@keyframes balloonRise {
+    0% { transform: translateY(0) rotate(-10deg); }
+    100% { transform: translateY(-400px) rotate(10deg); }
+}
+.heart, .emoji {
+    position: absolute; font-size: 25px; animation: floatUp 8s linear infinite;
+    z-index: 9999;
+}
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.7); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+}
+.cake {
+    width: 180px; position: relative; margin: 10px auto; z-index: 1;
+}
+.cake-layer {
+    width: 100%; border-radius: 20px 20px 0 0; margin-top: -10px; position: relative; box-shadow: 0 0 20px #ff99cc;
+}
+.layer1 { height: 40px; background: #ffb6c1; }
+.layer2 { height: 35px; background: #ff99cc; }
+.layer3 { height: 30px; background: #ff77d6; }
+.chocolate {
+    position: absolute; top: 0; width: 100%; height: 15px;
+    background: linear-gradient(#8B4513, #A0522D); border-radius: 20px 20px 0 0;
+}
+.strawberry {
+    width: 18px; height: 18px; background: red; border-radius: 50%; position: absolute; top: -5px; box-shadow: 0 0 5px #fff;
+}
+.cherry {
+    width: 15px; height: 15px; background: darkred; border-radius: 50%; position: absolute; top: -5px; box-shadow: 0 0 3px #fff;
+}
+.sprinkle {
+    width: 5px; height: 5px; border-radius: 50%; position: absolute; background: yellow;
+}
+.candle {
+    width: 12px; height: 45px; background: orange; position: absolute; top: -45px; border-radius: 8px; box-shadow: 0 0 10px #ffec99;
+}
+.flame {
+    width: 8px; height: 12px; background: yellow; border-radius: 50%; position: absolute; top:-12px; left:2px; animation: flicker 0.3s infinite alternate;
+}
+@keyframes flicker { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.letter-box {
+    background: rgba(255,255,255,0.2); backdrop-filter: blur(12px);
+    padding: 30px; border-radius: 25px; margin: 20px auto;
+    color: #222; font-size: 20px; line-height: 1.6;
+    box-shadow: 0 0 40px rgba(255,0,149,0.7);
+    font-style: normal; font-family: 'Pacifico', cursive;
+    border: 2px dashed #ffb6c1; max-width: 700px;
+    position: relative; z-index: 1;
+}
+.title { font-size: 34px; font-weight: 700; margin-bottom: 20px; color: #ff3366; text-shadow: 0 0 18px #ff77d6; text-align: center; }
+</style>
+</head>
+<body>
+<div id="container">
+<h1>💗 Birthday Surprise 💗</h1>
+<div id="buttons"></div>
+<div id="display"></div>
+</div>
+<script>
+let steps = [
+  {text:'🎈 Press it baby 💖', action:'balloons'},
+  {text:'🎉 Press it 💖', action:'wish'},
+  {text:'🎂 Press it 💖', action:'cake'},
+  {text:'💌 Press it 💖', action:'letter'},
+  {text:'❤️ Last Surprise 💖', action:'love'}
+];
+let currentStep=0;
+const displayContainer=document.getElementById('display');
+function createButton(){
+  if(currentStep<steps.length){
+    let btn=document.createElement('button');
+    btn.className='btn';
+    btn.innerText=steps[currentStep].text;
+    btn.onclick=nextStep;
+    document.getElementById('buttons').innerHTML='';
+    document.getElementById('buttons').appendChild(btn);
+  }
+}
+function nextStep(){
+  let step=steps[currentStep];
+  if(step.action==='balloons'){ addBalloons(); }
+  else if(step.action==='wish'){ popBirthday(); }
+  else if(step.action==='cake'){ showCake(); }
+  else if(step.action==='letter'){ showLetter(); }
+  else if(step.action==='love'){ showLove(); }
+  currentStep++;
+  createButton();
+}
+function addBalloons(){
+  for(let i=0;i<8;i++){
+    let b=document.createElement('div');
+    b.className='balloon';
+    b.style.left=Math.random()*90+'vw';
+    b.style.background=['#ff6bbd','#ff9a9e','#ffb6c1','#ff77d6','#ff4fc1','#ffc0cb','#ffb0e0','#ff99ff'][i%8];
+    document.body.appendChild(b);
+  }
+}
+function addFloating(){
+  let emojis=['💖','🌸','✨','🍓','🍰','🎀'];
+  setInterval(()=>{
+    let f=document.createElement('div');
+    f.className=Math.random()>0.5?'heart':'emoji';
+    f.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    f.style.left=Math.random()*100+'vw';
+    f.style.top=Math.random()*50+'vh';
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),12000);
+  },500);
+}
+function popBirthday(){
+  let pop=document.createElement('div');
+  pop.innerHTML='<h2 style="font-size:40px;color:#ff69b4;text-shadow:0 0 10px #fff">🎉 Happy Birthday Sir Jii! 🎉</h2>';
+  displayContainer.appendChild(pop);
+  addConfetti();
+}
+function addConfetti(){
+  for(let i=0;i<30;i++){
+    let c=document.createElement('div');
+    c.style.position='absolute'; c.style.width='8px'; c.style.height='8px';
+    c.style.background=['#ff0','#0f0','#0ff','#f0f','#f00','#f90'][i%6];
+    c.style.left=Math.random()*100+'vw'; c.style.top='-10px';
+    c.style.opacity=0.9; c.style.borderRadius='50%';
+    document.body.appendChild(c);
+    animateConfetti(c);
+  }
+}
+function animateConfetti(c){
+  let t=0;
+  let id=setInterval(()=>{
+    t+=2; c.style.top=t+'px'; c.style.transform='rotate('+t*3+'deg)';
+    if(t>window.innerHeight){ c.remove(); clearInterval(id); }
+  },20);
+}
+function showCake(){
+  let cake=document.createElement('div'); cake.className='cake'; displayContainer.appendChild(cake);
+  let layers=['layer1','layer2','layer3'];
+  layers.forEach(layer=>{
+    let div=document.createElement('div'); div.className='cake-layer '+layer; cake.appendChild(div);
+  });
+  // chocolate topping
+  let chocolate=document.createElement('div'); chocolate.className='chocolate'; cake.appendChild(chocolate);
+  // strawberries & cherries
+  for(let i=0;i<3;i++){
+    let s=document.createElement('div'); s.className='strawberry'; s.style.left=(30+i*50)+'px'; cake.appendChild(s);
+    let cherry=document.createElement('div'); cherry.className='cherry'; cherry.style.left=(35+i*50)+'px'; cake.appendChild(cherry);
+  }
+  // sprinkles
+  for(let i=0;i<10;i++){
+    let sp=document.createElement('div'); sp.className='sprinkle'; sp.style.left=Math.random()*160+'px'; sp.style.top=Math.random()*40+'px'; cake.appendChild(sp);
+  }
+  // candles properly positioned on top
+  let candlePositions=[40, 85, 130];
+  for(let i=0;i<3;i++){
+    let candle=document.createElement('div'); candle.className='candle';
+    let flame=document.createElement('div'); flame.className='flame'; candle.appendChild(flame);
+    candle.style.left=candlePositions[i]+'px'; cake.appendChild(candle);
+  }
+}
+function showLetter(){
+  let letterHTML=`<div class='letter-box'><div class='title'>💌 Mere pyare sir jii ke liye</div>
+<p>“Happy Birthday to the person who makes my world feel lighter. ✨💗<br>
+You don’t even realise how much joy and comfort you bring just by being you. 🌙✨</p>
+<p>I love the way you talk,<br>the way you smile,<br>aise hi pyaare, aise hi caring,<br>aise hi thode annoying (kabhi-kabhi) 😭💗<br>aur sabse zyada… mere. ♡</p>
+<p>I love you more than you know. 💕<br>Enjoy your day, my favourite person. 🎂🌟<br>Happy Birthday once again ❤️🎉</p>
+<p>Log kehte hain distance mushkil bana deta hai.<br>Shayad theek kehte hain.<br>Lekin tumse pyaar karna?<br>Kabhi mushkil nahi hua.<br>Ek second ke liye bhi nahi. 🫶🌍</p>
+<p>Tum woh insaan ho na…<br>jo pyaar ko easy bana deta hai,<br>safe bana deta hai,<br>pure bana deta hai. 💞</p>
+<p>Aur jitni bhi miles ho, jitna bhi distance ho…<br>Main hamesha tumhe hi choose karungi. 💗<br>Tumhari khushiyon mein, tumhari problems mein,<br>tumhari boring daily life mein —<br>every single time, tumhara hi saath dungi. 🤍✨</p>
+<p>One day, we’ll celebrate this day together.<br>One day, I’ll hug you at midnight instead of texting you. 🤍🤗<br>The way you think,<br>and the way your presence calms everything around me…<br>I adore that. 🌸</p>
+<p>I hope life gives you all the softness you deserve,<br>all the success you dream of,<br>and all the love you unknowingly give to everyone. 🎀🎆</p>
+<p>Today is your day —<br>and I’m just happy I get to be a small part of your life.” 💗🌌</p></div>`;
+  let div=document.createElement('div'); div.innerHTML=letterHTML;
+  displayContainer.appendChild(div);
+}
+function showLove(){
+  let love=document.createElement('h2');
+  love.innerText='❤️ Love You! ❤️'; love.style.fontSize='40px'; love.style.color='#ff69b4'; love.style.textShadow='0 0 10px #fff';
+  displayContainer.appendChild(love);
+}
+addFloating();
+createButton();
+</script>
+</body>
+</html>
